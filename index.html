@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Dhabha</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Rozha One (High contrast, similar to Devanagari styling) and Eczar (Calligraphic serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Config for Theme Colors and Fonts -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'royal-yellow': '#E6AF2E', // Deeper Mustard
+              'royal-maroon': '#630f0f', // Deep Maroon
+              'royal-ink': '#1a1a1a',    // Ink Black
+              'royal-paper': '#fdf6e3',  // Light overlay
+            },
+            fontFamily: {
+              'rozha': ['"Rozha One"', 'serif'],
+              'eczar': ['"Eczar"', 'serif'],
+            },
+            backgroundImage: {
+              'paper-texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+            },
+            animation: {
+              'sway': 'sway 3s ease-in-out infinite alternate',
+              'fade-up': 'fadeUp 0.8s ease-out forwards',
+              'spin-slow': 'spin 60s linear infinite',
+              'alive': 'alive 5s ease-in-out infinite alternate',
+            },
+            keyframes: {
+              sway: {
+                '0%': { transform: 'rotate(-5deg)' },
+                '100%': { transform: 'rotate(5deg)' },
+              },
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              alive: {
+                '0%': { transform: 'rotate(-2deg) scale(0.95)', opacity: '0.9' },
+                '100%': { transform: 'rotate(2deg) scale(1.05)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      /* Custom Grunge Texture Overlay Class */
+      .grunge-overlay {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+      
+      body {
+        background-color: #E6AF2E;
+        color: #1a1a1a;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
